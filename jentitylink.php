@@ -10,7 +10,7 @@ use CRM_Jentitylink_ExtensionUtil as E;
  *
  * @link https://docs.civicrm.org/dev/en/latest/hooks/hook_civicrm_links/
  */
-function jentitylink_civicrm_links(string $op, string $objectName, $objectID, array &$links, int &$mask = NULL, array &$values): void {
+function jentitylink_civicrm_links(string $op, string $objectName = NULL, $objectID = NULL, array &$links, int &$mask = NULL, array &$values): void {
   static $linkBuilders = [];
   $key = "$op|$objectName";
   if (!isset($linkBuilders[$key])) {
@@ -26,6 +26,9 @@ function jentitylink_civicrm_links(string $op, string $objectName, $objectID, ar
  * @link https://docs.civicrm.org/dev/en/latest/hooks/hook_civicrm_summaryActions/
  */
 function jentitylink_civicrm_summaryActions(&$links, $objectID): void {
+  #FIXME: This hook is causing Context Inspector links to appear twice in contact search results,
+  # and one of the two is broken. We would rather have inspector 2 links that are 
+  # distinct from each other, and functional.
   $objectName = 'Contact';
   static $linkBuilders = [];
   $ops = [
