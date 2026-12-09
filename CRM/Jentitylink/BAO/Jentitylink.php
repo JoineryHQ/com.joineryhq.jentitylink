@@ -38,7 +38,7 @@ class CRM_Jentitylink_BAO_Jentitylink extends CRM_Jentitylink_DAO_Jentitylink {
    * @return CRM_Core_BAO_OptionGroup
    */
   public static function retrieve(&$params, &$defaults) {
-    $daoClassName = get_parent_class();
+    $daoClassName = get_parent_class(__CLASS__);
     $jentitylink = new $daoClassName();
     $jentitylink->copyValues($params);
     if ($jentitylink->find(TRUE)) {

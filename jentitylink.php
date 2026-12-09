@@ -10,7 +10,7 @@ use CRM_Jentitylink_ExtensionUtil as E;
  *
  * @link https://docs.civicrm.org/dev/en/latest/hooks/hook_civicrm_links/
  */
-function jentitylink_civicrm_links(string $op, string $objectName = NULL, $objectID = NULL, array &$links, int &$mask = NULL, array &$values): void {
+function jentitylink_civicrm_links(string $op, ?string $objectName, $objectID, array &$links, ?int &$mask, array &$values): void {
   static $linkBuilders = [];
   $key = "$op|$objectName";
   if (!isset($linkBuilders[$key])) {
@@ -111,10 +111,10 @@ function jentitylink_civicrm_navigationMenu(&$menu): void {
 /**
  * Log CiviCRM API errors to CiviCRM log.
  */
-function _jentitylink_log_api_error(CiviCRM_API3_Exception $e, $entity, $action, $contextMessage = NULL, $params) {
+function _jentitylink_log_api_error(CiviCRM_API3_Exception $e, $entity, $action, $contextMessage, $params) {
   $message = "CiviCRM API Error '{$entity}.{$action}': " . $e->getMessage() . '; ';
   $message .= "API parameters when this error happened: " . json_encode($params) . '; ';
-  $bt = debug_backtrace();
+  $bt = debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS);
   $error_location = "{$bt[1]['file']}::{$bt[1]['line']}";
   $message .= "Error API called from: $error_location";
   CRM_Core_Error::debug_log_message($message);
